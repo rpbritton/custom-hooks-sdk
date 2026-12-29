@@ -1,0 +1,19 @@
+name: workshop-setup
+title: Workshop post-setup
+version: "0.1"
+summary: Run a host-supplied setup script inside workshops.
+description: |
+  Mounts a host configuration directory and runs its setup.sh as the
+  workshop user after the project is mounted.
+license: MIT
+platforms:
+  noble:
+    build-on: [ubuntu@24.04:amd64, ubuntu@24.04:arm64]
+    build-for: ubuntu@24.04:all
+
+plugs:
+  setup:
+    interface: mount
+    workshop-target: /home/workshop/.config/workshop-setup
+    read-only: true
+    mode: 0o700

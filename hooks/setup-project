@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+
+SETUP=/home/workshop/.config/workshop-setup
+if [ ! -f "$SETUP/setup.sh" ]; then
+    exit 0
+fi
+
+export WORKSHOP_SETUP="$SETUP"
+exec bash "$SETUP/setup.sh"
