@@ -1,5 +1,5 @@
 name: custom-hooks
-adopt-info: custom-hooks
+version: "0.1.0"
 title: Workshop custom hooks
 summary: Run host-supplied setup scripts inside workshops.
 description: |
@@ -9,31 +9,14 @@ description: |
   mounted, so host-managed git, SSH, omp, and gh configuration is applied
   automatically.
 license: MIT
-website: https://github.com/rpbritton/setup-project-sdk
-source-code: https://github.com/rpbritton/setup-project-sdk
-issues: https://github.com/rpbritton/setup-project-sdk/issues
+website: https://github.com/rpbritton/custom-hooks-sdk
+source-code: https://github.com/rpbritton/custom-hooks-sdk
+issues: https://github.com/rpbritton/custom-hooks-sdk/issues
 
 platforms:
   noble:
     build-on: [ubuntu@24.04:amd64, ubuntu@24.04:arm64]
     build-for: ubuntu@24.04:all
-
-parts:
-  custom-hooks:
-    plugin: nil
-    override-pull: |
-      VERSION="${GITHUB_REF_NAME:-}"
-      case "$VERSION" in
-        v*) VERSION="${VERSION#v}" ;;
-        *) VERSION="" ;;
-      esac
-      if [ -z "$VERSION" ]; then
-        VERSION="$(git -C "$CRAFT_PROJECT_DIR" describe --tags --exact-match --match 'v*' 2>/dev/null | sed 's/^v//' || true)"
-      fi
-      if [ -z "$VERSION" ]; then
-        VERSION="0.0.0+git$(git -C "$CRAFT_PROJECT_DIR" rev-parse --short=7 HEAD 2>/dev/null || echo local)"
-      fi
-      craftctl set version="$VERSION"
 
 plugs:
   custom-hooks:
