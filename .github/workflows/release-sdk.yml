@@ -1,0 +1,52 @@
+name: Release SDK
+run-name: Release SDK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-sdk
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      tag: ${{ steps.check.outputs.tag }}
+    steps:
+      - id: check
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          tag="${RELEASE_TAG}"
+          version="${tag#v}"
+          if [ "$tag" = "$version" ] || [ -z "$version" ]; then
+            echo "Release tag $tag is not a vX.Y.Z tag." >&2
+            exit 1
+          fi
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "Release tag $tag does not contain a semantic version." >&2
+            exit 1
+          fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  upload:
+    needs: verify
+    uses: canonical/sdkcraft-actions/.github/workflows/upload.yml@main
+    with:
+      ref: ${{ needs.verify.outputs.tag }}
+      platforms: '["all"]'
+      runs-on: '["ubuntu-24.04"]'
+      track: latest
+      risk: stable
+      run-tests: false
+    secrets:
+      SDKCRAFT_STORE_CREDENTIALS: ${{ secrets.SDKCRAFT_STORE_CREDENTIALS }}

@@ -1,0 +1,3 @@
+*.sdk
+.sdkcraft/
+.workshop.lock

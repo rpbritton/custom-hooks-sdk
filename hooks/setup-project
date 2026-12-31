@@ -6,5 +6,6 @@ if [ ! -f "$SETUP/setup.sh" ]; then
     exit 0
 fi
 
+export HOOK_ROOT
 export WORKSHOP_SETUP="$SETUP"
 exec bash "$SETUP/setup.sh"
