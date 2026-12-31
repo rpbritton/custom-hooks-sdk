@@ -1,10 +1,13 @@
-name: workshop-setup
-title: Workshop post-setup
-version: "0.1"
-summary: Run a host-supplied setup script inside workshops.
+name: custom-hooks
+adopt-info: custom-hooks
+title: Workshop custom hooks
+summary: Run host-supplied setup scripts inside workshops.
 description: |
-  Mounts a host configuration directory and runs its setup.sh as the
-  workshop user after the project is mounted.
+  Runs host-supplied setup scripts inside a Workshop container. A host
+  configuration directory is mounted read-only at ~/.config/custom-hooks, and
+  setup-project/run.sh is executed as the workshop user after the project is
+  mounted, so host-managed git, SSH, omp, and gh configuration is applied
+  automatically.
 license: MIT
 website: https://github.com/rpbritton/setup-project-sdk
 source-code: https://github.com/rpbritton/setup-project-sdk
@@ -33,8 +36,8 @@ parts:
       craftctl set version="$VERSION"
 
 plugs:
-  setup:
+  custom-hooks:
     interface: mount
-    workshop-target: /home/workshop/.config/workshop-setup
+    workshop-target: /home/workshop/.config/custom-hooks
     read-only: true
     mode: 0o700

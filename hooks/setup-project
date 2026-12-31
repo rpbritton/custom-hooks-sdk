@@ -1,11 +1,11 @@
 #!/bin/bash
 set -eu
 
-SETUP=/home/workshop/.config/workshop-setup
-if [ ! -f "$SETUP/setup.sh" ]; then
+# Host-supplied setup project hook, mounted read-only from the host.
+HOOK_ROOT="$HOME/.config/custom-hooks/setup-project"
+if [ ! -f "$HOOK_ROOT/run.sh" ]; then
     exit 0
 fi
 
 export HOOK_ROOT
-export WORKSHOP_SETUP="$SETUP"
-exec bash "$SETUP/setup.sh"
+exec bash "$HOOK_ROOT/run.sh"
